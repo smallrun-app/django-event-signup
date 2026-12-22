@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if form.instance.pk %}Edit event{% else %}New event{% endif %}{% endblock %}
+{% block content %}
+<form class="card" method="post">
+  <div class="row"><h1>{% if form.instance.pk %}Edit event{% else %}New event{% endif %}</h1></div>
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="field">
+      {{ field.label_tag }}
+      {{ field }}
+      {% for error in field.errors %}<div class="error" id="{{ field.auto_id }}_error">{{ error }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  <button>Save</button>
+</form>
+{% endblock %}

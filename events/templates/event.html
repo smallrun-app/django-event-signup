@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+<article class="card">
+  <h1>{{ event.title }}</h1>
+  <p class="muted">{{ event.starts_at|date:"D j M Y, H:i" }} UTC · {{ event.place }}</p>
+  {{ event.description|linebreaks }}
+  {% include "places.html" %}
+
+  {% if signed_up %}
+    <p><strong>You are signed up.</strong></p>
+    <form method="post" action="{% url 'withdraw' event.pk %}">
+      {% csrf_token %}<button class="plain">Take back my sign-up</button>
+    </form>
+  {% elif event.is_open and not request.person %}
+    <a class="button" href="{{ request.sign_in_url }}">Sign in to sign up</a>
+  {% elif event.is_open and event.places_left > 0 %}
+    <form method="post" action="{% url 'signup' event.pk %}">
+      {% csrf_token %}<button>Sign up</button>
+    </form>
+    <p class="muted">The person who created this event will see your name.</p>
+  {% endif %}
+</article>
+
+{% if is_owner %}
+<section class="card">
+  <h2>People signed up ({{ event.taken }})</h2>
+  {% if signups %}
+    <ol>{% for signup in signups %}<li>{{ signup.name }}</li>{% endfor %}</ol>
+  {% else %}
+    <p class="muted">Nobody yet.</p>
+  {% endif %}
+  <div class="actions">
+    <a class="button plain" href="{% url 'csv' event.pk %}">Download CSV</a>
+    {% if event.is_open %}
+      <a class="button plain" href="{% url 'edit' event.pk %}">Edit</a>
+      <details>
+        <summary class="button danger">Cancel event</summary>
+        <form method="post" action="{% url 'cancel' event.pk %}">
+          {% csrf_token %}
+          <p>You cannot undo this.</p>
+          <button class="danger">Yes, cancel the event</button>
+        </form>
+      </details>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

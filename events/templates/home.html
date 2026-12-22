@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+  <h1>Coming events</h1>
+  {% if request.person %}<a class="button" href="{% url 'create' %}">New event</a>{% endif %}
+</div>
+{% for event in events %}
+  <article class="card">
+    <h2><a href="{% url 'event' event.pk %}">{{ event.title }}</a></h2>
+    <p class="muted">{{ event.starts_at|date:"D j M Y, H:i" }} UTC · {{ event.place }}</p>
+    {% include "places.html" %}
+  </article>
+{% empty %}
+  <p class="muted">There are no coming events yet.</p>
+{% endfor %}
+{% endblock %}

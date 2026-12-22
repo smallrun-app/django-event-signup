@@ -1,0 +1,4 @@
+runtime: python@3.12
+start: sh -c "python manage.py migrate --noinput && exec gunicorn config.wsgi --threads 4"
+health:
+  path: /healthz

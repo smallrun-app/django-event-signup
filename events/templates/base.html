@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>{% block title %}Events{% endblock %}</title>
+  <style>{% include "style.css" %}</style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'home' %}">Events</a>
+    <nav>
+      {% if request.person %}
+        <span class="muted name">{{ request.person.name }}</span>
+        <a href="/.smallrun/logout">Sign out</a>
+      {% else %}
+        <a href="{{ request.sign_in_url }}">Sign in</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

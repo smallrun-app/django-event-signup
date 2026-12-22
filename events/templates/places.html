@@ -1,0 +1,7 @@
+<p>
+  {% if event.cancelled %}<span class="error">Cancelled</span>
+  {% elif event.started %}This event has started.
+  {% elif event.places_left > 0 %}{{ event.places_left }} of {{ event.capacity }} places left
+  {% else %}Full
+  {% endif %}
+</p>
